@@ -1,0 +1,82 @@
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.booking-page .booking-container {
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 58px 0 90px;
+}
+
+/* =====================================================
+   PAGE TITLE
+===================================================== */
+
+.booking-page .booking-title {
+  max-width: 740px;
+  margin: 0 0 46px;
+}
+
+.booking-page .booking-title .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: var(--booking-pink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.booking-page .booking-title .eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--booking-pink);
+  box-shadow: 0 0 14px rgba(255, 159, 252, 0.85);
+  animation: bookingPulse 2s ease-in-out infinite;
+}
+
+@keyframes bookingPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.7; }
+}
+
+.booking-page .booking-title h1 {
+  margin: 0 0 22px;
+  color: #fff;
+  font-size: clamp(48px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -3.8px;
+}
+
+.booking-page .booking-title h1 span {
+  color: var(--booking-pink);
+}
+
+.booking-page .booking-title > p:last-child {
+  max-width: 490px;
+  margin: 0;
+  color: var(--booking-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.booking-page .booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.75fr);
+  align-items: start;
+  gap: 42px;
+}
+
+.booking-page .booking-form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+

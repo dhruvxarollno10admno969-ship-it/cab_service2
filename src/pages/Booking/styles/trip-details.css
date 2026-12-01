@@ -1,0 +1,108 @@
+/* =====================================================
+   DATE AND TIME
+===================================================== */
+
+.booking-page .booking-date-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.booking-page .booking-date-row label {
+  display: block;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--booking-border);
+  border-radius: 13px;
+  background: #110c1a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking-page .booking-date-row label:focus-within {
+  border-color: var(--booking-border-strong);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.booking-page .booking-date-row input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  color-scheme: dark;
+  font-size: 14px;
+}
+
+.booking-page .booking-date-row > .booking-return-time {
+  grid-column: 1 / -1;
+}
+
+.booking-page .booking-field-hint {
+  margin: 11px 0 0;
+  color: #9386a5;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   PASSENGERS
+===================================================== */
+
+.booking-page .passenger-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: fit-content;
+  min-width: 205px;
+  padding: 7px;
+  border: 1px solid var(--booking-border);
+  border-radius: 50px;
+  background: #110c1a;
+}
+
+.booking-page .passenger-control button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--booking-border);
+  border-radius: 50%;
+  background: #1b1428;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.booking-page .passenger-control button:hover:not(:disabled) {
+  border-color: var(--booking-purple);
+  background: var(--booking-violet);
+  transform: scale(1.05);
+}
+
+.booking-page .passenger-control button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.booking-page .passenger-control > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 66px;
+  gap: 3px;
+}
+
+.booking-page .passenger-control strong {
+  color: #fff;
+  font-size: 18px;
+}
+
+.booking-page .passenger-control span {
+  color: var(--booking-muted);
+  font-size: 11px;
+}
+

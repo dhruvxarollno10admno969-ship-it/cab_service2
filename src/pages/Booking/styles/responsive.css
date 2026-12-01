@@ -1,0 +1,214 @@
+/* =====================================================
+   TABLET (≤ 1000px) — becomes single column
+===================================================== */
+
+@media (max-width: 1000px) {
+  .booking-page .booking-container {
+    padding-top: 45px;
+    padding-bottom: 90px;
+  }
+
+  .booking-page .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  /* Summary is NO LONGER moved to the top on mobile — it stays
+     after the form so the user fills fields first. */
+  .booking-page .booking-summary {
+    position: static;
+    order: 0;
+  }
+
+  .booking-page .vehicle-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .booking-page .confirm-bar .confirm-booking {
+    min-height: 54px;
+    border-radius: 14px;
+  }
+
+  .booking-page .confirm-bar .booking-note {
+    margin: 8px 0 0;
+    font-size: 10px;
+  }
+}
+
+/* =====================================================
+   MOBILE (≤ 700px)
+===================================================== */
+
+@media (max-width: 700px) {
+  .booking-page .booking-header {
+    padding: 0 16px;
+    min-height: 62px;
+  }
+
+  .booking-page .booking-header-inner {
+    width: 100%;
+  }
+
+  .booking-page .booking-brand {
+    display: inline-block;
+  }
+
+  .booking-page .booking-container {
+    width: calc(100% - 36px);
+    padding: 38px 0 90px;
+  }
+
+  .booking-page .booking-title {
+    margin-bottom: 32px;
+  }
+
+  .booking-page .booking-title .eyebrow {
+    margin-bottom: 16px;
+    font-size: 9px;
+  }
+
+  .booking-page .booking-title h1 {
+    font-size: clamp(43px, 10vw, 62px);
+    letter-spacing: -2.5px;
+  }
+
+  .booking-page .booking-title > p:last-child {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .booking-page .booking-layout {
+    gap: 25px;
+  }
+
+  .booking-page .booking-summary {
+    padding: 19px;
+    border-radius: 18px;
+  }
+
+  .booking-page .booking-block {
+    padding: 23px 0;
+  }
+
+  .booking-page .booking-block-header {
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+
+  .booking-page .booking-block-header h2 {
+    font-size: 19px;
+  }
+
+  .booking-page .location-fields {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  .booking-page .booking-trip-type {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 5px;
+  }
+
+  .booking-page .booking-location {
+    width: 100%;
+    min-height: 69px;
+    padding: 13px;
+  }
+
+  .booking-page .booking-location-line {
+    align-self: center;
+    width: 32px;
+    height: 32px;
+    transform: rotate(90deg);
+  }
+
+  .booking-page .booking-location input {
+    font-size: 15px;
+  }
+
+  .booking-page .booking-return-info,
+  .booking-page .calculate-route {
+    width: 100%;
+  }
+
+  .booking-page .calculate-route {
+    min-height: 48px;
+    margin-top: 5px;
+  }
+
+  .booking-page .vehicle-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .booking-page .vehicle-option {
+    flex-direction: row;
+    align-items: center;
+    min-height: 86px;
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .booking-page .vehicle-info strong { font-size: 16px; }
+  .booking-page .vehicle-info span   { font-size: 12px; }
+
+  .booking-page .vehicle-price {
+    align-self: center;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  .booking-page .booking-date-row { gap: 10px; }
+  .booking-page .booking-date-row label { padding: 12px; }
+  .booking-page .booking-date-row input { font-size: 13px; }
+  .booking-page .passenger-control { min-width: 200px; }
+  .booking-page .summary-location strong { font-size: 13px; }
+  .booking-page .summary-details > div { padding: 12px; }
+  .booking-page .summary-fare > strong { font-size: 32px; }
+}
+
+/* =====================================================
+   SMALL MOBILE (≤ 380px)
+===================================================== */
+
+@media (max-width: 380px) {
+  .booking-page .booking-container {
+    width: calc(100% - 28px);
+  }
+
+  .booking-page .booking-title h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+
+  .booking-page .booking-summary { padding: 15px; }
+  .booking-page .summary-details > div { padding: 10px; }
+
+  .booking-page .booking-date-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-page .booking-trip-type {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-page .vehicle-option { padding: 12px; }
+  .booking-page .vehicle-info span { max-width: 185px; }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-page *,
+  .booking-page *::before,
+  .booking-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

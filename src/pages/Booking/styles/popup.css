@@ -1,0 +1,85 @@
+/* =====================================================
+   ACCEPTANCE POPUP
+===================================================== */
+
+.booking-page .ride-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 2, 9, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.booking-page .ride-popup {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 30px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.2), transparent 65%),
+    #120d1d;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
+  animation: bookingPopupIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.booking-page .ride-popup-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+  font-size: 35px;
+  font-weight: 700;
+  box-shadow: 0 0 35px rgba(34, 197, 94, 0.15);
+}
+
+.booking-page .ride-popup h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 27px;
+}
+
+.booking-page .ride-popup p {
+  margin: 0 0 25px;
+  color: var(--booking-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.booking-page .ride-popup button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #5227ff, #9333ea);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.booking-page .ride-popup button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+@keyframes bookingPopupIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+

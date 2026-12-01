@@ -1,0 +1,57 @@
+/* =====================================================
+   MANZILL 777 — BOOKING PAGE
+   Premium responsive theme: Black · Purple · Pink · White
+   Responsive booking page styles
+===================================================== */
+
+.booking-page {
+  --booking-bg: #08060d;
+  --booking-surface: #100c19;
+  --booking-card: #151020;
+  --booking-border: rgba(167, 139, 250, 0.2);
+  --booking-border-strong: rgba(167, 139, 250, 0.45);
+  --booking-purple: #7c3aed;
+  --booking-violet: #5227ff;
+  --booking-pink: #ff9ffc;
+  --booking-white: #ffffff;
+  --booking-muted: #a49ab5;
+  --booking-radius: 14px;
+  --booking-radius-lg: 22px;
+  --booking-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --booking-shadow-glow: 0 8px 28px rgba(124, 58, 237, 0.32);
+
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 85% 5%, rgba(82, 39, 255, 0.14), transparent 34%),
+    radial-gradient(ellipse at 0% 48%, rgba(255, 159, 252, 0.055), transparent 30%),
+    var(--booking-bg);
+  color: var(--booking-white);
+  font-family: inherit;
+  overflow-x: clip;
+}
+
+.booking-page *,
+.booking-page *::before,
+.booking-page *::after {
+  box-sizing: border-box;
+}
+
+.booking-page button,
+.booking-page input {
+  font: inherit;
+}
+
+.booking-page button:focus-visible,
+.booking-page a:focus-visible,
+.booking-page input:focus-visible {
+  outline: 2px solid var(--booking-pink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.booking-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+

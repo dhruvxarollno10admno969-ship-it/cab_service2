@@ -1,0 +1,45 @@
+/* =====================================================
+   FORM BLOCKS
+===================================================== */
+
+.booking-page .booking-block {
+  min-width: 0;
+  padding: 27px 0;
+  border-top: 1px solid var(--booking-border);
+}
+
+.booking-page .booking-block:last-child {
+  border-bottom: 1px solid var(--booking-border);
+}
+
+.booking-page .booking-block-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 23px;
+}
+
+.booking-page .booking-block-header > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 31px;
+  height: 29px;
+  padding: 0 7px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 8px;
+  background: rgba(124, 58, 237, 0.1);
+  color: var(--booking-pink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.booking-page .booking-block-header h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+

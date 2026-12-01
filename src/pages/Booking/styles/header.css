@@ -1,0 +1,64 @@
+/* =====================================================
+   HEADER
+===================================================== */
+
+.booking-page .booking-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  min-height: 76px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(8, 6, 13, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.booking-page .booking-header-inner {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.booking-page .booking-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #c0b5d1;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.booking-page .booking-back:hover {
+  color: var(--booking-pink);
+  background: rgba(255, 159, 252, 0.08);
+  transform: translateX(-3px);
+}
+
+.booking-page .booking-brand {
+  display: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.booking-page .booking-brand span {
+  color: var(--booking-pink);
+}
+
+.booking-page .booking-logo {
+  display: none !important;
+}
+

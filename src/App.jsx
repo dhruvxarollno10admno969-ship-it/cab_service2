@@ -8,7 +8,7 @@ import Home from "./pages/Home";
 import Service from "./components/pages/Service";
 import Fleet from "./pages/Fleet";
 import Contact from "./pages/Contact";
-import Booking from "./pages/booking/Booking";
+import Booking from "./pages/Booking/Booking";
 
 import Login from "./pages/Authentication/Login";
 import Signup from "./pages/Authentication/Signup";

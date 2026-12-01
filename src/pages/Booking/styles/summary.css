@@ -1,0 +1,172 @@
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.booking-page .booking-summary {
+  position: sticky;
+  top: 100px;
+  min-width: 0;
+  padding: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: var(--booking-radius-lg);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(124, 58, 237, 0.15), transparent 46%),
+    linear-gradient(145deg, #151020, #0d0914);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.25);
+}
+
+.booking-page .summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--booking-border);
+}
+
+.booking-page .summary-top span {
+  color: var(--booking-pink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.booking-page .summary-top svg {
+  color: #a78bfa;
+}
+
+.booking-page .summary-route {
+  padding: 23px 0;
+}
+
+.booking-page .summary-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+.booking-page .summary-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border: 2px solid var(--booking-purple);
+  border-radius: 50%;
+}
+
+.booking-page .summary-location > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.booking-page .summary-location small {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--booking-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.booking-page .summary-location strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+
+.booking-page .summary-line {
+  height: 28px;
+  margin: 5px 0 5px 4px;
+  border-left: 1px dashed rgba(167, 139, 250, 0.45);
+}
+
+.booking-page .summary-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--booking-border);
+  border-radius: 13px;
+}
+
+.booking-page .summary-details > div {
+  min-width: 0;
+  padding: 15px;
+  border-bottom: 1px solid var(--booking-border);
+}
+
+.booking-page .summary-details > div:nth-child(odd) {
+  border-right: 1px solid var(--booking-border);
+}
+
+.booking-page .summary-details > div:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.booking-page .summary-details span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--booking-muted);
+  font-size: 11px;
+}
+
+.booking-page .summary-details strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.booking-page .summary-fare {
+  margin-top: 20px;
+  padding: 19px;
+  border: 1px solid rgba(167, 139, 250, 0.17);
+  border-radius: 15px;
+  background: rgba(82, 39, 255, 0.09);
+}
+
+.booking-page .summary-fare > span {
+  color: #c3b6d8;
+  font-size: 13px;
+}
+
+.booking-page .summary-fare > strong {
+  display: block;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+}
+
+.booking-page .summary-fare small {
+  display: block;
+  margin-top: 9px;
+  color: var(--booking-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Keep the booking action grouped with the summary card. */
+.booking-page .confirm-bar {
+  margin-top: 17px;
+}
+
+.booking-page .confirm-booking {
+  min-height: 53px;
+  border-radius: 13px;
+}
+
+.booking-page .booking-note {
+  margin: 14px 0 0;
+  color: #8e839f;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+

@@ -1,0 +1,117 @@
+/* =====================================================
+   VEHICLES
+===================================================== */
+
+.booking-page .vehicle-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.booking-page .vehicle-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  min-height: 142px;
+  padding: 17px 14px;
+  border: 1px solid var(--booking-border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #151020, #0e0a16);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease,
+              background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.booking-page .vehicle-option:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 139, 250, 0.7);
+  box-shadow: var(--booking-shadow-soft);
+}
+
+.booking-page .vehicle-option.selected {
+  border-color: var(--booking-purple);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 159, 252, 0.12), transparent 60%),
+    linear-gradient(145deg, rgba(82, 39, 255, 0.22), #130d20);
+  box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.16), 0 8px 28px rgba(82, 39, 255, 0.1);
+}
+
+/* Little checkmark badge on selected card */
+.booking-page .vehicle-option.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--booking-purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
+}
+
+.booking-page .vehicle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.booking-page .vehicle-info strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.booking-page .vehicle-info span {
+  color: var(--booking-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.booking-page .vehicle-info small {
+  color: #8f83a3;
+  font-size: 11px;
+}
+
+.booking-page .vehicle-price {
+  align-self: flex-start;
+  color: var(--booking-pink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.booking-page .vehicle-message {
+  color: var(--booking-muted);
+  font-size: 13px;
+}
+
+.booking-page .vehicle-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 18px;
+  border: 1px dashed var(--booking-border);
+  border-radius: var(--booking-radius);
+  color: var(--booking-muted);
+  text-align: center;
+}
+
+.booking-page .vehicle-empty svg {
+  color: var(--booking-pink);
+}
+
+.booking-page .vehicle-empty p,
+.booking-page .vehicle-empty small {
+  margin: 0;
+}
+

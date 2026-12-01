@@ -2,11 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import {
-  addDoc,
-  collection,
-  serverTimestamp,
-} from "firebase/firestore";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 
 import { db } from "../firebase";
 
@@ -44,14 +40,14 @@ function Home() {
       setSending(true);
 
       // Send data to Firebase Firestore
-     await addDoc(collection(db, "feedback"), {
-  name: name.trim(),
-  phone: phone.trim(),
-  email: email.trim(),
-  message: message.trim(),
-  status: "pending",
-  createdAt: serverTimestamp(),
-});
+      await addDoc(collection(db, "feedback"), {
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        message: message.trim(),
+        status: "pending",
+        createdAt: serverTimestamp(),
+      });
 
       // Success message
       alert("Thanks! We'll contact you shortly.");
@@ -64,9 +60,7 @@ function Home() {
     } catch (error) {
       console.error("Feedback submission error:", error);
 
-      alert(
-        `Firebase Error: ${error.code || error.message}`
-      );
+      alert(`Firebase Error: ${error.code || error.message}`);
     } finally {
       setSending(false);
     }
@@ -78,7 +72,7 @@ function Home() {
           HERO
       ===================================================== */}
 
-      <Hero/>
+      <Hero />
 
       {/* =====================================================
           SERVICES
@@ -98,8 +92,6 @@ function Home() {
 
       <Fleet />
 
-
-          
       {/* =====================================================
           TESTIMONIALS
       ===================================================== */}
@@ -110,7 +102,6 @@ function Home() {
           CONTACT
       ===================================================== */}
       <Contact />
-      
     </main>
   );
 }
@@ -119,19 +110,10 @@ function Home() {
    SERVICE CARD
 ===================================================== */
 
-function ServiceCard({
-  number,
-  title,
-  description,
-}) {
+function ServiceCard({ number, title, description }) {
   return (
-    <Link
-      to="/booking"
-      className="service-card"
-    >
-      <span className="service-number">
-        {number}
-      </span>
+    <Link to="/booking" className="service-card">
+      <span className="service-number">{number}</span>
 
       <div>
         <h3>{title}</h3>
@@ -139,10 +121,7 @@ function ServiceCard({
         <p>{description}</p>
       </div>
 
-      <ArrowUpRight
-        className="service-arrow"
-        size={22}
-      />
+      <ArrowUpRight className="service-arrow" size={22} />
     </Link>
   );
 }
@@ -151,27 +130,16 @@ function ServiceCard({
    FLEET CARD
 ===================================================== */
 
-function FleetCard({
-  icon,
-  title,
-  description,
-  seats,
-}) {
+function FleetCard({ icon, title, description, seats }) {
   return (
     <div className="fleet-card">
-
-      <div className="fleet-icon">
-        {icon}
-      </div>
+      <div className="fleet-icon">{icon}</div>
 
       <div>
         <h3>{title}</h3>
-
         <p>{description}</p>
       </div>
-
       <span>{seats}</span>
-
     </div>
   );
 }
@@ -180,22 +148,13 @@ function FleetCard({
    FEATURE CARD
 ===================================================== */
 
-function FeatureCard({
-  icon,
-  title,
-  description,
-}) {
+function FeatureCard({ icon, title, description }) {
   return (
     <div className="feature-card">
-
-      <div className="feature-icon">
-        {icon}
-      </div>
+      <div className="feature-icon">{icon}</div>
 
       <h3>{title}</h3>
-
       <p>{description}</p>
-
     </div>
   );
 }
