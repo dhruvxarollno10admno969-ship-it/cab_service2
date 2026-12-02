@@ -184,8 +184,8 @@ function Signup() {
         </Link>
 
         <Link to="/" className="signup-brand">
-          <span className="signup-brand-mark">M</span>
-          <span>MANZILL <strong>777</strong></span>
+          {/* <span className="signup-brand-mark">M</span> */}
+          <span>MANZILL <strong>77</strong></span>
         </Link>
       </div>
 
@@ -206,7 +206,7 @@ function Signup() {
           </h1>
 
           <p>
-            Create your MANZILL 777 account and experience
+            Create your MANZILL 77 account and experience
             a better way to travel.
           </p>
         </div>
@@ -274,7 +274,7 @@ function Signup() {
       </div>
 
       <div className="signup-bottom">
-        <span>MANZILL 777</span>
+        <span>MANZILL 77</span>
         <span>PREMIUM CAB SERVICES</span>
       </div>
     </div>

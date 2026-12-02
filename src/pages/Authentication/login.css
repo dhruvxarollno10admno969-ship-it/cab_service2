@@ -771,3 +771,121 @@ body {
   outline: 2px solid #ff9ffc;
   outline-offset: 4px;
 }
+
+
+/* =========================================
+   JSX CLASS COMPATIBILITY FIX
+   MANZILL 77 — LOGIN
+========================================= */
+
+/* Brand */
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-brand-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Heading gradient */
+.login-heading h1 span {
+  background: linear-gradient(100deg, #b99aff 10%, #ff9ffc 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Google button — JSX uses login-google-btn */
+.login-google-btn {
+  position: relative;
+  width: 100%;
+  min-height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 12px 18px;
+
+  border: 1px solid rgba(255, 159, 252, 0.4);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    110deg,
+    #5227ff 0%,
+    #7c3aed 50%,
+    #ff9ffc 100%
+  );
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px rgba(82, 39, 255, 0.2);
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+.login-google-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(124, 58, 237, 0.35);
+}
+
+.login-google-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.login-google-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Google icon */
+.login-google-btn svg {
+  flex-shrink: 0;
+}
+
+/* Loader — JSX uses login-loader */
+.login-loader {
+  width: 19px;
+  height: 19px;
+
+  flex-shrink: 0;
+
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: loginSpin .7s linear infinite;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Card icon */
+.login-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Accessibility */
+.login-google-btn:focus-visible {
+  outline: 2px solid #ff9ffc;
+  outline-offset: 4px;
+}

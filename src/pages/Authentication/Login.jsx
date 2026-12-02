@@ -197,8 +197,8 @@ function Login() {
         </Link>
 
         <Link to="/" className="login-brand">
-          <span className="login-brand-mark">M</span>
-          <span>MANZILL <strong>777</strong></span>
+          {/* <span className="login-brand-mark">M</span> */}
+          <span>MANZILL <strong>77</strong></span>
         </Link>
       </div>
 
@@ -219,7 +219,7 @@ function Login() {
           </h1>
 
           <p>
-            Sign in to your MANZILL 777 account and continue
+            Sign in to your MANZILL 77 account and continue
             your journey with us.
           </p>
         </div>

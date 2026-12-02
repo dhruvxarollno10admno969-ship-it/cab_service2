@@ -1,7 +1,7 @@
 
 /* =====================================================
-   MANZILL 777 — NAVBAR
-   Clean cream, black, purple and pink theme
+   MANZILL 777 — RESPONSIVE NAVBAR
+   Cream, black, purple and pink theme
 ===================================================== */
 
 .navbar {
@@ -109,7 +109,7 @@
 }
 
 /* =====================================================
-   RIGHT ACTIONS
+   DESKTOP ACTIONS
 ===================================================== */
 
 .navbar-actions {
@@ -320,8 +320,6 @@
   }
 }
 
-/* Account header */
-
 .profile-header {
   display: flex;
   align-items: center;
@@ -356,7 +354,6 @@
   font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
-  word-break: normal;
 }
 
 .admin-role-label {
@@ -370,16 +367,12 @@
   letter-spacing: 0.2px;
 }
 
-/* Dropdown dividers */
-
 .profile-divider {
   width: 100%;
   height: 1px;
   margin: 5px 0;
   background: #eee8f4;
 }
-
-/* Dropdown items */
 
 .profile-item {
   display: flex;
@@ -421,8 +414,6 @@
   color: #6332c7;
 }
 
-/* Admin item */
-
 .admin-panel-item {
   background: #f3edff;
   color: #6332c7;
@@ -440,8 +431,6 @@
   background: #e8ddff;
   color: #5227ff;
 }
-
-/* Logout item */
 
 .logout-item {
   color: #c13a51;
@@ -486,7 +475,7 @@
 }
 
 /* =====================================================
-   MOBILE MENU
+   MOBILE MENU BASE STYLES
 ===================================================== */
 
 .mobile-menu {
@@ -497,7 +486,10 @@
 .mobile-actions {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+}
+
+.mobile-nav-links {
+  gap: 3px;
 }
 
 .mobile-nav-links a,
@@ -512,7 +504,7 @@
   border: 1px solid transparent;
   border-radius: 9px;
   background: transparent;
-  color: #373142;
+  color: #30283c;
   text-decoration: none;
   text-align: left;
   font-family: inherit;
@@ -539,7 +531,9 @@
   min-width: 0;
 }
 
-/* Mobile account details */
+/* =====================================================
+   MOBILE ACCOUNT DETAILS
+===================================================== */
 
 .mobile-account-info {
   display: flex;
@@ -568,7 +562,7 @@
 }
 
 .mobile-account-info > div > span {
-  color: #766d82;
+  color: #6e647c;
   font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -590,7 +584,7 @@
   background: #e8ddff;
 }
 
-/* Mobile login and signup */
+/* Mobile login, signup and booking buttons */
 
 .mobile-actions > .navbar-login,
 .mobile-actions > .navbar-signup,
@@ -611,98 +605,163 @@
 }
 
 /* =====================================================
-   TABLET AND SMALL LAPTOPS
+   TABLET AND MOBILE
 ===================================================== */
 
-@media (max-width: 1100px) {
-  .navbar {
-    padding-right: 4%;
-    padding-left: 4%;
-  }
-
-  .navbar-links {
-    gap: 15px;
-  }
-
-  .navbar-links a {
-    font-size: 12px;
-  }
-
-  .navbar-actions {
-    gap: 7px;
-  }
-
-  .navbar-login,
-  .navbar-signup {
-    padding-right: 12px;
-    padding-left: 12px;
-  }
-}
-
-/* =====================================================
-   MOBILE AND TABLET NAVIGATION
-===================================================== */
-
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .navbar {
     height: 70px;
     padding: 0 20px;
   }
 
+  /* Hide desktop navigation */
   .navbar-links,
   .navbar-actions {
     display: none;
   }
 
+  /* Show mobile menu toggle */
   .navbar-menu {
     display: inline-flex;
   }
 
+  /* Dropdown panel */
   .mobile-menu {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     z-index: 1100;
+
     display: flex;
     flex-direction: column;
     gap: 14px;
+
     width: 100%;
+    max-height: calc(100vh - 70px);
     max-height: calc(100dvh - 70px);
+
     padding: 18px 20px 22px;
     box-sizing: border-box;
+
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
     border-bottom: 1px solid #e8e0f3;
     background: #faf9f6;
     box-shadow: 0 18px 38px rgba(34, 19, 62, 0.12);
   }
 
+  /* Navigation links */
   .mobile-nav-links {
     gap: 3px;
   }
 
+  .mobile-nav-links a {
+    min-height: 42px;
+    padding: 10px 13px;
+    color: #30283c;
+    font-size: 14px;
+  }
+
+  /* Action section */
   .mobile-actions {
+    display: flex;
+    flex-direction: column;
     gap: 9px;
+
     margin-top: 2px;
     padding-top: 15px;
+
     border-top: 1px solid #e8e0f3;
+  }
+
+  .mobile-actions > .navbar-login,
+  .mobile-actions > .navbar-signup,
+  .mobile-actions > .navbar-book {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* Account visibility */
+  .mobile-account-info strong {
+    color: #211a2d;
+  }
+
+  .mobile-account-info > div > span {
+    color: #6e647c;
+  }
+
+  /* Logout visibility */
+  .mobile-menu-item.logout-item,
+  .mobile-menu-item.logout-item > svg {
+    color: #c13a51;
   }
 }
 
 /* =====================================================
-   SMALL PHONES
+   SMALL MOBILE
 ===================================================== */
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .navbar {
-    padding: 0 14px;
+    height: 64px;
+    padding: 0 16px;
   }
 
   .logo-mark {
-    width: 32px;
-    height: 32px;
+    width: 33px;
+    height: 33px;
+    font-size: 14px;
+  }
+
+  .logo-text {
+    font-size: 13px;
+  }
+
+  .logo-text small {
+    font-size: 9px;
+  }
+
+  .navbar-menu {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobile-menu {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    padding: 14px 16px 18px;
+    gap: 12px;
+  }
+
+  .mobile-nav-links a,
+  .mobile-menu-item {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  .mobile-actions {
+    gap: 8px;
+    padding-top: 12px;
+  }
+}
+
+/* =====================================================
+   EXTRA SMALL PHONES
+===================================================== */
+
+@media (max-width: 360px) {
+  .navbar {
+    padding: 0 12px;
+  }
+
+  .logo-mark {
+    width: 31px;
+    height: 31px;
   }
 
   .logo-text {
@@ -710,12 +769,13 @@
   }
 
   .mobile-menu {
-    padding: 14px;
+    padding: 12px;
   }
 
-  .profile-dropdown {
-    right: -5px;
-    width: calc(100vw - 24px);
+  .mobile-nav-links a,
+  .mobile-menu-item {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 
@@ -734,168 +794,8 @@
   .navbar *::before,
   .navbar *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-
-/* FIX: Mobile dropdown text visibility */
-
-@media (max-width: 900px) {
-  .navbar .mobile-menu {
-    background: #faf9f6 !important;
-    color: #211a2d !important;
-  }
-
-  .navbar .mobile-nav-links a {
-    color: #30283c !important;
-  }
-
-  .navbar .mobile-nav-links a:hover {
-    color: #5227ff !important;
-    background: #eee6ff !important;
-  }
-
-  .navbar .mobile-account-info strong {
-    color: #211a2d !important;
-  }
-
-  .navbar .mobile-account-info > div > span {
-    color: #6e647c !important;
-  }
-
-  .navbar .mobile-menu-item {
-    color: #30283c !important;
-  }
-
-  .navbar .mobile-menu-item > span {
-    color: inherit !important;
-  }
-
-  .navbar .mobile-menu-item > svg {
-    color: #7052a3 !important;
-  }
-
-  .navbar .mobile-menu-item.logout-item,
-  .navbar .mobile-menu-item.logout-item > svg {
-    color: #c13a51 !important;
-  }
-}
-
-/* =====================================================
-   RESPONSIVE FIX — TABLET AND MOBILE NAVBAR
-   Desktop layout remains unchanged above 1024px
-===================================================== */
-
-@media (max-width: 1024px) {
-  .navbar {
-    height: 70px;
-    padding: 0 20px;
-  }
-
-  /* Hide desktop navigation and actions */
-  .navbar-links,
-  .navbar-actions {
-    display: none;
-  }
-
-  /* Show hamburger button */
-  .navbar-menu {
-    display: inline-flex;
-    margin-left: auto;
-  }
-
-  /* Mobile and tablet dropdown */
-  .mobile-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 1100;
-
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-
-    width: 100%;
-    max-height: calc(100dvh - 70px);
-
-    padding: 18px 20px 22px;
-    box-sizing: border-box;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-
-    border-bottom: 1px solid #e8e0f3;
-    background: #faf9f6;
-    box-shadow: 0 18px 38px rgba(34, 19, 62, 0.12);
-  }
-
-  .mobile-nav-links {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .mobile-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-
-    margin-top: 2px;
-    padding-top: 15px;
-    border-top: 1px solid #e8e0f3;
-  }
-
-  .mobile-actions > .navbar-login,
-  .mobile-actions > .navbar-signup,
-  .mobile-actions > .navbar-book {
-    width: 100%;
-    min-height: 44px;
-    justify-content: center;
-  }
-
-  /* Keep mobile menu text visible */
-  .navbar .mobile-menu,
-  .navbar .mobile-menu-item {
-    color: #30283c;
-  }
-
-  .navbar .mobile-nav-links a {
-    color: #30283c;
-  }
-
-  .navbar .mobile-account-info strong {
-    color: #211a2d;
-  }
-
-  .navbar .mobile-account-info > div > span {
-    color: #6e647c;
-  }
-
-  .navbar .mobile-menu-item.logout-item,
-  .navbar .mobile-menu-item.logout-item > svg {
-    color: #c13a51;
-  }
-}
-
-/* Small phones */
-@media (max-width: 380px) {
-  .navbar {
-    padding: 0 14px;
-  }
-
-  .logo-mark {
-    width: 32px;
-    height: 32px;
-  }
-
-  .logo-text {
-    font-size: 12px;
-  }
-
-  .mobile-menu {
-    padding: 14px;
+    scroll-behavior: auto !important;
   }
 }
