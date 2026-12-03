@@ -170,12 +170,11 @@ function Navbar() {
         className="navbar-logo"
         onClick={closeMenu}
       >
-        <span className="logo-mark">M</span>
-
-        <div className="logo-text">
-          <span>MANZILL</span>
-          <small>77</small>
-        </div>
+       <img
+    src="/car.png"
+    alt="MANZILL 777 Car Service Platform"
+    className="navbar-logo-image"
+  />
       </Link>
 
       {/* ================= DESKTOP NAVIGATION ================= */}

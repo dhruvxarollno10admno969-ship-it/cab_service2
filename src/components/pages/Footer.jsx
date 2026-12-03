@@ -128,11 +128,11 @@ function Footer() {
             aria-label="MANZILL 77 Home"
             onClick={handleHomeClick}
           >
-            <span className="footer-logo-mark">M</span>
-
-            <span className="footer-logo-text">
-              MANZILL <span>77</span>
-            </span>
+            <img
+    src="/car.png"
+    alt="MANZILL 777 Car Service Platform"
+    className="navbar-logo-image"
+  />
           </Link>
 
           <p className="footer-description">
@@ -142,7 +142,7 @@ function Footer() {
           </p>
 
           <a
-            href="tel:+919815489193"
+            href="tel:+919815489193 , +916284372204"
             className="footer-phone"
           >
             <span className="footer-contact-icon">
@@ -150,6 +150,7 @@ function Footer() {
             </span>
 
             <span>+91 98154 89193</span>
+            <span>+91 62843 72204</span>
           </a>
 
           {!authLoading && !isLoggedIn && (
@@ -232,7 +233,7 @@ function Footer() {
           <h3 className="footer-title">GET IN TOUCH</h3>
 
           <a
-            href="tel:+919815489193"
+            href="tel:+919815489193 , +916284372204"
             className="footer-contact-link"
           >
             <span className="footer-contact-icon">
@@ -283,7 +284,7 @@ function Footer() {
           className="footer-bottom-brand"
           onClick={handleHomeClick}
         >
-          MANZILL <span>77</span>
+          MANZILL77
         </Link>
 
         <p className="footer-bottom-tagline">
