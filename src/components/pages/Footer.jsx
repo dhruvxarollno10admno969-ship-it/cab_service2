@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import {
@@ -10,11 +9,7 @@ import {
   MoveUp,
 } from "lucide-react";
 
-import {
-  Link,
-  useNavigate,
-  useLocation,
-} from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 import { onAuthStateChanged } from "firebase/auth";
 
@@ -66,9 +61,7 @@ function Footer() {
   useEffect(() => {
     if (location.pathname !== "/" || !location.hash) return;
 
-    const sectionId = decodeURIComponent(
-      location.hash.substring(1)
-    );
+    const sectionId = decodeURIComponent(location.hash.substring(1));
 
     const frame = requestAnimationFrame(() => {
       document.getElementById(sectionId)?.scrollIntoView({
@@ -114,11 +107,9 @@ function Footer() {
 
   return (
     <footer className="site-footer">
-
       {/* ================= MAIN FOOTER ================= */}
 
       <div className="footer-main">
-
         {/* BRAND */}
 
         <div className="footer-brand">
@@ -129,29 +120,32 @@ function Footer() {
             onClick={handleHomeClick}
           >
             <img
-    src="/car.png"
-    alt="MANZILL 777 Car Service Platform"
-    className="navbar-logo-image"
-  />
+              src="/car.png"
+              alt="MANZILL 777 Car Service Platform"
+              className="navbar-logo-image"
+            />
           </Link>
 
           <p className="footer-description">
-            Your trusted travel partner for city rides,
-            airport transfers, outstation trips and
-            comfortable everyday travel.
+            Your trusted travel partner for city rides, airport transfers,
+            outstation trips and comfortable everyday travel.
           </p>
 
-          <a
-            href="tel:+919815489193 , +916284372204"
-            className="footer-phone"
-          >
-            <span className="footer-contact-icon">
-              <Phone size={16} />
-            </span>
+          <div className="footer-phone-list">
+            <a href="tel:+919815489193" className="footer-phone">
+              <span className="footer-contact-icon">
+                <Phone size={16} />
+              </span>
+              <span>+91 98154 89193</span>
+            </a>
 
-            <span>+91 98154 89193</span>
-            <span>+91 62843 72204</span>
-          </a>
+            <a href="tel:+916284372204" className="footer-phone">
+              <span className="footer-contact-icon">
+                <Phone size={16} />
+              </span>
+              <span>+91 62843 72204</span>
+            </a>
+          </div>
 
           {!authLoading && !isLoggedIn && (
             <button
@@ -171,45 +165,34 @@ function Footer() {
         <div className="footer-column">
           <h3 className="footer-title">EXPLORE</h3>
 
-          <a
-            href="/"
-            onClick={handleHomeClick}
-          >
+          <a href="/" onClick={handleHomeClick}>
             Home
           </a>
 
           <a
             href="/#services"
-            onClick={(event) =>
-              handleSectionClick(event, "services")
-            }
+            onClick={(event) => handleSectionClick(event, "services")}
           >
             Services
           </a>
 
           <a
             href="/#fleet"
-            onClick={(event) =>
-              handleSectionClick(event, "fleet")
-            }
+            onClick={(event) => handleSectionClick(event, "fleet")}
           >
             Our Fleet
           </a>
 
           <a
             href="/#about"
-            onClick={(event) =>
-              handleSectionClick(event, "about")
-            }
+            onClick={(event) => handleSectionClick(event, "about")}
           >
             About Us
           </a>
 
           <a
             href="/#contact"
-            onClick={(event) =>
-              handleSectionClick(event, "contact")
-            }
+            onClick={(event) => handleSectionClick(event, "contact")}
           >
             Contact
           </a>
@@ -232,29 +215,34 @@ function Footer() {
         <div className="footer-column footer-contact-column">
           <h3 className="footer-title">GET IN TOUCH</h3>
 
+          <div className="footer-contact-numbers">
+            <a href="tel:+919815489193" className="footer-contact-link">
+              <span className="footer-contact-icon">
+                <Phone size={16} />
+              </span>
+              <span>+91 98154 89193</span>
+            </a>
+
+            <a href="tel:+916284372204" className="footer-contact-link">
+              <span className="footer-contact-icon">
+                <Phone size={16} />
+              </span>
+              <span>+91 62843 72204</span>
+            </a>
+          </div>
+
           <a
-            href="tel:+919815489193 , +916284372204"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=manzill7712%40gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="footer-contact-link"
           >
             <span className="footer-contact-icon">
-              <Phone size={16} />
+              <Mail size={16} />
             </span>
 
-            <span>+91 98154 89193</span>
+            <span>manzill7712@gmail.com</span>
           </a>
-
-        <a
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=manzill7712%40gmail.com"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="footer-contact-link"
->
-  <span className="footer-contact-icon">
-    <Mail size={16} />
-  </span>
-
-  <span>manzill7712@gmail.com</span>
-</a>
 
           <div className="footer-contact-link footer-location">
             <span className="footer-contact-icon">
@@ -275,15 +263,10 @@ function Footer() {
 
       <div className="footer-bottom">
         <p className="footer-copyright">
-          © {new Date().getFullYear()} MANZILL 77.
-          All rights reserved.
+          © {new Date().getFullYear()} MANZILL 77. All rights reserved.
         </p>
 
-        <Link
-          to="/"
-          className="footer-bottom-brand"
-          onClick={handleHomeClick}
-        >
+        <Link to="/" className="footer-bottom-brand" onClick={handleHomeClick}>
           MANZILL77
         </Link>
 
@@ -303,7 +286,6 @@ function Footer() {
       >
         <MoveUp size={17} />
       </button>
-
     </footer>
   );
 }

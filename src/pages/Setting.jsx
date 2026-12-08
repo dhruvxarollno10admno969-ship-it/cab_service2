@@ -107,6 +107,7 @@ function Settings() {
     }
   }, [dialog]);
 
+  // LOAD USER PROFILE
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
@@ -117,15 +118,49 @@ function Settings() {
       }
 
       try {
-        const userRef = doc(db, "users", currentUser.uid);
-        const snapshot = await getDoc(userRef);
-        const profile = snapshot.exists() ? snapshot.data() : {};
+        // Main profile collection
+        const customerRef = doc(db, "customers", currentUser.uid);
 
-        setName(profile.name || currentUser.displayName || "");
+        // Older collection used by the previous Settings code
+        const legacyUserRef = doc(db, "users", currentUser.uid);
+
+        const [customerSnapshot, legacySnapshot] = await Promise.all([
+          getDoc(customerRef),
+          getDoc(legacyUserRef),
+        ]);
+
+        const customerProfile = customerSnapshot.exists()
+          ? customerSnapshot.data()
+          : {};
+
+        const legacyProfile = legacySnapshot.exists()
+          ? legacySnapshot.data()
+          : {};
+
+        // Prefer customers collection, then fallback to users
+        setName(
+          customerProfile.name ||
+          legacyProfile.name ||
+          currentUser.displayName ||
+          ""
+        );
+
         setEmail(currentUser.email || "");
-        setPhone(profile.phone || "");
-        setRideUpdates(profile.settings?.rideUpdates ?? true);
-        setPromotions(profile.settings?.promotions ?? false);
+
+        setPhone(
+          customerProfile.phone ||
+          legacyProfile.phone ||
+          ""
+        );
+
+        const savedSettings =
+          customerProfile.settings ||
+          legacyProfile.settings ||
+          {};
+
+        setRideUpdates(savedSettings.rideUpdates ?? true);
+        setPromotions(savedSettings.promotions ?? false);
+
       } catch (error) {
         console.error("Settings load error:", error);
         await showAlert("Unable to load your settings. Please try again.");
@@ -137,6 +172,7 @@ function Settings() {
     return unsubscribe;
   }, []);
 
+  // SAVE PROFILE TO CUSTOMERS COLLECTION
   const saveProfile = async (updates) => {
     if (!auth.currentUser) {
       await showAlert("Please sign in to update your account.");
@@ -147,21 +183,29 @@ function Settings() {
 
     try {
       await setDoc(
-        doc(db, "users", auth.currentUser.uid),
-        updates,
+        doc(db, "customers", auth.currentUser.uid),
+        {
+          uid: auth.currentUser.uid,
+          name: auth.currentUser.displayName || name || "",
+          email: auth.currentUser.email || "",
+          ...updates,
+        },
         { merge: true }
       );
+
       return true;
+
     } catch (error) {
       console.error("Profile update error:", error);
       await showAlert("Unable to save your changes. Please try again.");
       return false;
+
     } finally {
       setSaving(false);
     }
   };
 
-  // Update name
+  // UPDATE NAME
   const handleName = async () => {
     if (!user || saving) return;
 
@@ -188,10 +232,12 @@ function Settings() {
     setSaving(true);
 
     try {
-      await updateProfile(user, { displayName: trimmedName });
+      await updateProfile(user, {
+        displayName: trimmedName,
+      });
 
       await setDoc(
-        doc(db, "users", user.uid),
+        doc(db, "customers", user.uid),
         {
           uid: user.uid,
           name: trimmedName,
@@ -201,16 +247,22 @@ function Settings() {
       );
 
       setName(trimmedName);
-      await showAlert("Your name has been updated successfully.", "All set!");
+
+      await showAlert(
+        "Your name has been updated successfully.",
+        "All set!"
+      );
+
     } catch (error) {
       console.error("Name update error:", error);
       await showAlert("Unable to update your name. Please try again.");
+
     } finally {
       setSaving(false);
     }
   };
 
-  // Update email
+  // UPDATE EMAIL
   const handleEmail = async () => {
     if (!user || saving) return;
 
@@ -243,6 +295,7 @@ function Settings() {
         "A verification email has been sent. Verify the new address to complete the change.",
         "Check your inbox"
       );
+
     } catch (error) {
       console.error("Email update error:", error);
 
@@ -257,12 +310,13 @@ function Settings() {
       }
 
       await showAlert(message);
+
     } finally {
       setSaving(false);
     }
   };
 
-  // Update phone
+  // UPDATE PHONE
   const handlePhone = async () => {
     if (!user || saving) return;
 
@@ -276,20 +330,29 @@ function Settings() {
 
     const trimmedPhone = newPhone.trim();
 
-    if (trimmedPhone && !/^\+?[0-9\s()-]{7,20}$/.test(trimmedPhone)) {
+    if (
+      trimmedPhone &&
+      !/^\+?[0-9\s()-]{7,20}$/.test(trimmedPhone)
+    ) {
       await showAlert("Please enter a valid phone number.");
       return;
     }
 
-    const success = await saveProfile({ phone: trimmedPhone });
+    const success = await saveProfile({
+      phone: trimmedPhone,
+    });
 
     if (success) {
       setPhone(trimmedPhone);
-      await showAlert("Your phone number has been updated.", "All set!");
+
+      await showAlert(
+        "Your phone number has been updated.",
+        "All set!"
+      );
     }
   };
 
-  // Notification preferences
+  // NOTIFICATION PREFERENCES
   const handleNotification = async (type, checked) => {
     if (!user || saving) return;
 
@@ -303,7 +366,9 @@ function Settings() {
     }
 
     const success = await saveProfile({
-      settings: { [type]: checked },
+      settings: {
+        [type]: checked,
+      },
     });
 
     if (!success) {
@@ -315,7 +380,7 @@ function Settings() {
     }
   };
 
-  // Password reset
+  // PASSWORD RESET
   const handlePassword = async () => {
     if (!user?.email) {
       await showAlert("No email address is associated with this account.");
@@ -331,12 +396,15 @@ function Settings() {
 
     try {
       await sendPasswordResetEmail(auth, user.email);
+
       await showAlert(
         "Password reset email sent. Check your inbox and spam folder.",
         "Email sent"
       );
+
     } catch (error) {
       console.error("Password reset error:", error);
+
       await showAlert(
         error.code === "auth/too-many-requests"
           ? "Too many attempts. Please try again later."
@@ -345,7 +413,7 @@ function Settings() {
     }
   };
 
-  // Sign out
+  // SIGN OUT
   const handleSignOut = async () => {
     const confirmed = await showConfirm(
       "Are you sure you want to sign out from this device?",
@@ -357,13 +425,14 @@ function Settings() {
     try {
       await signOut(auth);
       navigate("/", { replace: true });
+
     } catch (error) {
       console.error("Sign out error:", error);
       await showAlert("Unable to sign out. Please try again.");
     }
   };
 
-  // Permanently delete account
+  // PERMANENTLY DELETE ACCOUNT
   const handleDeleteAccount = async () => {
     const currentUser = auth.currentUser;
 
@@ -380,14 +449,16 @@ function Settings() {
     if (!confirmed) return;
 
     const confirmationText = await showPrompt(
-      'Type DELETE exactly to confirm account deletion.',
+      "Type DELETE exactly to confirm account deletion.",
       "",
       "Final confirmation"
     );
 
     if (confirmationText !== "DELETE") {
       if (confirmationText !== null) {
-        await showAlert("Confirmation did not match. Account deletion cancelled.");
+        await showAlert(
+          "Confirmation did not match. Account deletion cancelled."
+        );
       }
       return;
     }
@@ -426,11 +497,25 @@ function Settings() {
 
       await reauthenticateWithCredential(currentUser, credential);
 
-      await deleteDoc(doc(db, "users", currentUser.uid));
+      // Delete the main customer profile
+      await deleteDoc(
+        doc(db, "customers", currentUser.uid)
+      );
+
+      // Delete the old profile if it exists
+      await deleteDoc(
+        doc(db, "users", currentUser.uid)
+      );
+
       await deleteUser(currentUser);
 
-      await showAlert("Your account has been deleted.", "Account deleted");
+      await showAlert(
+        "Your account has been deleted.",
+        "Account deleted"
+      );
+
       navigate("/", { replace: true });
+
     } catch (error) {
       console.error("Account deletion error:", error);
 
@@ -447,11 +532,13 @@ function Settings() {
       }
 
       await showAlert(message);
+
     } finally {
       setSaving(false);
     }
   };
 
+  // LOADING SCREEN
   if (loading) {
     return (
       <main className="settings-page">
@@ -462,6 +549,7 @@ function Settings() {
     );
   }
 
+  // NOT SIGNED IN
   if (!user) {
     return (
       <main className="settings-page">
@@ -517,11 +605,15 @@ function Settings() {
               onClick={handleName}
               disabled={saving}
             >
-              <div className="settings-row-icon"><User size={19} /></div>
+              <div className="settings-row-icon">
+                <User size={19} />
+              </div>
+
               <div className="settings-row-content">
                 <span>Name</span>
                 <strong>{name || "Add your name"}</strong>
               </div>
+
               <ChevronRight size={18} />
             </button>
 
@@ -531,11 +623,15 @@ function Settings() {
               onClick={handleEmail}
               disabled={saving}
             >
-              <div className="settings-row-icon"><Mail size={19} /></div>
+              <div className="settings-row-icon">
+                <Mail size={19} />
+              </div>
+
               <div className="settings-row-content">
                 <span>Email</span>
                 <strong>{email || "No email available"}</strong>
               </div>
+
               <ChevronRight size={18} />
             </button>
 
@@ -545,11 +641,15 @@ function Settings() {
               onClick={handlePhone}
               disabled={saving}
             >
-              <div className="settings-row-icon"><Phone size={19} /></div>
+              <div className="settings-row-icon">
+                <Phone size={19} />
+              </div>
+
               <div className="settings-row-content">
                 <span>Phone number</span>
                 <strong>{phone || "Add phone number"}</strong>
               </div>
+
               <ChevronRight size={18} />
             </button>
           </div>
@@ -567,18 +667,25 @@ function Settings() {
 
           <div className="settings-card">
             <div className="settings-row">
-              <div className="settings-row-icon"><Bell size={19} /></div>
+              <div className="settings-row-icon">
+                <Bell size={19} />
+              </div>
+
               <div className="settings-row-content">
                 <span>Ride updates</span>
                 <strong>Booking and driver updates</strong>
               </div>
+
               <label className="settings-switch">
                 <input
                   type="checkbox"
                   checked={rideUpdates}
                   disabled={saving}
                   onChange={(event) =>
-                    handleNotification("rideUpdates", event.target.checked)
+                    handleNotification(
+                      "rideUpdates",
+                      event.target.checked
+                    )
                   }
                 />
                 <span />
@@ -586,18 +693,25 @@ function Settings() {
             </div>
 
             <div className="settings-row">
-              <div className="settings-row-icon"><Bell size={19} /></div>
+              <div className="settings-row-icon">
+                <Bell size={19} />
+              </div>
+
               <div className="settings-row-content">
                 <span>Offers & promotions</span>
                 <strong>Receive special offers</strong>
               </div>
+
               <label className="settings-switch">
                 <input
                   type="checkbox"
                   checked={promotions}
                   disabled={saving}
                   onChange={(event) =>
-                    handleNotification("promotions", event.target.checked)
+                    handleNotification(
+                      "promotions",
+                      event.target.checked
+                    )
                   }
                 />
                 <span />
@@ -623,11 +737,15 @@ function Settings() {
               onClick={handlePassword}
               disabled={saving}
             >
-              <div className="settings-row-icon"><Lock size={19} /></div>
+              <div className="settings-row-icon">
+                <Lock size={19} />
+              </div>
+
               <div className="settings-row-content">
                 <span>Password</span>
                 <strong>Reset your password by email</strong>
               </div>
+
               <ChevronRight size={18} />
             </button>
 
@@ -637,11 +755,15 @@ function Settings() {
               onClick={handleSignOut}
               disabled={saving}
             >
-              <div className="settings-row-icon"><LogOut size={19} /></div>
+              <div className="settings-row-icon">
+                <LogOut size={19} />
+              </div>
+
               <div className="settings-row-content">
                 <span>Sign out</span>
                 <strong>Log out from this device</strong>
               </div>
+
               <ChevronRight size={18} />
             </button>
           </div>
@@ -683,7 +805,10 @@ function Settings() {
         <div
           className="custom-dialog-overlay"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget && !dialogBusy) {
+            if (
+              event.target === event.currentTarget &&
+              !dialogBusy
+            ) {
               closeDialog(null);
             }
           }}
@@ -709,7 +834,11 @@ function Settings() {
               <X size={18} />
             </button>
 
-            <div className={`custom-dialog-icon ${dialog.type === "confirm" ? "is-confirm" : ""}`}>
+            <div
+              className={`custom-dialog-icon ${
+                dialog.type === "confirm" ? "is-confirm" : ""
+              }`}
+            >
               {dialog.type === "alert" ? (
                 <CheckCircle2 size={24} />
               ) : dialog.type === "confirm" ? (
@@ -724,14 +853,19 @@ function Settings() {
             </p>
 
             <h2 id="custom-dialog-title">{dialog.title}</h2>
-            <p className="custom-dialog-message">{dialog.message}</p>
+
+            <p className="custom-dialog-message">
+              {dialog.message}
+            </p>
 
             {dialog.type === "prompt" && (
               <input
                 ref={inputRef}
                 className="custom-dialog-input"
                 value={dialogValue}
-                onChange={(event) => setDialogValue(event.target.value)}
+                onChange={(event) =>
+                  setDialogValue(event.target.value)
+                }
                 onKeyDown={(event) => {
                   if (event.key === "Enter" && !dialogBusy) {
                     closeDialog(dialogValue);
@@ -761,7 +895,9 @@ function Settings() {
                 disabled={dialogBusy}
                 onClick={() =>
                   closeDialog(
-                    dialog.type === "prompt" ? dialogValue : true
+                    dialog.type === "prompt"
+                      ? dialogValue
+                      : true
                   )
                 }
               >

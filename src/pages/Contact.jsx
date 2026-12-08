@@ -22,11 +22,16 @@ import {
 } from "firebase/firestore";
 
 import { db } from "../firebase";
+
+// EmailJS contact notification
+import { sendContactEmail } from "./Booking/utils/sendContactEmail.js";
+
 import Title from "../components/pages/Title";
 import "../components/styles/Title.css";
 
 function Contact() {
   const [submitting, setSubmitting] = useState(false);
+
   const [status, setStatus] = useState({
     type: "",
     message: "",
@@ -69,16 +74,30 @@ function Contact() {
     setStatus({ type: "", message: "" });
 
     try {
-      await addDoc(collection(db, "contactEnquiries"), {
+      // 1. Prepare enquiry data
+      const enquiryData = {
         name,
         phone,
         email,
         message,
-        status: "new",
-        source: "contact-page",
-        createdAt: serverTimestamp(),
-      });
+      };
 
+      // 2. Save enquiry to Firestore first
+      const enquiryRef = await addDoc(
+        collection(db, "contactEnquiries"),
+        {
+          ...enquiryData,
+          status: "new",
+          source: "contact-page",
+          createdAt: serverTimestamp(),
+        }
+      );
+
+      // 3. Send email notification using the Firestore enquiry ID
+      // Email failure will not delete or undo the saved enquiry.
+      await sendContactEmail(enquiryRef.id, enquiryData);
+
+      // 4. Reset form after submission
       form.reset();
 
       setStatus({
@@ -104,13 +123,9 @@ function Contact() {
 
   return (
     <main className="contact-page">
-
       {/* ================= CONTACT SECTION ================= */}
 
-      <section
-        id="contact"
-        className="contact-section"
-      >
+      <section id="contact" className="contact-section">
         <div
           className="contact-orb contact-orb-one"
           aria-hidden="true"
@@ -127,7 +142,6 @@ function Contact() {
         />
 
         <div className="contact-container">
-
           {/* ================= HERO ================= */}
 
           <div className="contact-hero">
@@ -140,7 +154,7 @@ function Contact() {
               description="Questions, travel plans, or help with your next ride? We're here to make every journey comfortable, convenient, and stress-free."
               align="left"
             />
-            
+
             <div className="contact-trust-line">
               <ShieldCheck size={18} />
               <span>Reliable support for every journey.</span>
@@ -183,26 +197,26 @@ function Contact() {
 
             {/* EMAIL */}
 
-           <a
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=manzill7712@gmail.com"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="contact-detail-card"
->
-  <div className="contact-icon">
-    <Mail size={21} />
-  </div>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=manzill7712@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-detail-card"
+            >
+              <div className="contact-icon">
+                <Mail size={21} />
+              </div>
 
-  <div className="contact-detail-content">
-    <span className="contact-detail-label">
-      EMAIL US
-    </span>
+              <div className="contact-detail-content">
+                <span className="contact-detail-label">
+                  EMAIL US
+                </span>
 
-    <h2>manzill7712@gmail.com</h2>
+                <h2>manzill7712@gmail.com</h2>
 
-    <p>We'd love to hear from you</p>
-  </div>
-</a>
+                <p>We'd love to hear from you</p>
+              </div>
+            </a>
 
             {/* LOCATION */}
 
@@ -329,6 +343,14 @@ function Contact() {
                     autoComplete="name"
                     minLength={2}
                     maxLength={100}
+                    pattern="[A-Za-z ]+"
+                    title="Please enter alphabets only. Numbers and special characters are not allowed."
+                    onChange={(e) => {
+                      e.target.value = e.target.value.replace(
+                        /[^a-zA-Z ]/g,
+                        ""
+                      );
+                    }}
                     required
                   />
                 </div>
@@ -474,7 +496,6 @@ function Contact() {
               <ArrowUpRight size={18} />
             </a>
           </section>
-
         </div>
       </section>
     </main>

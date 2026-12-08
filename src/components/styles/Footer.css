@@ -795,4 +795,46 @@
     }
   }
 
-  
+  /* ================= PHONE NUMBERS ================= */
+
+.footer-phone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.footer-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d6d2e2;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-phone:hover {
+  color: #c4a5ff;
+}
+
+.footer-contact-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #d6d2e2;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-contact-link:hover {
+  color: #c4a5ff;
+}

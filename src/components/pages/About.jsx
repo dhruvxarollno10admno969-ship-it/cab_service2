@@ -7,8 +7,8 @@ import "../styles/about.css";
 
 const stats = [
   { value: "24/7", label: "Ride booking" },
-  { value: "100%", label: "Customer focus" },
-  { value: "1", label: "Simple booking process" },
+  { value: "100%", label: "Experienced drivers" },
+  { label: "Simple booking process" },
 ];
 
 function About() {
@@ -19,10 +19,10 @@ function About() {
           <div className="about-content">
             <Title
               className="about-heading"
-              label="ABOUT MANZILL 777"
+              label="ABOUT MANZILL 77"
               title="More than a ride."
               highlight="It's your journey."
-              description="At MANZILL 777, we make travelling simple, comfortable, and reliable. Whether it’s your daily commute, an airport transfer, or an outstation trip, we’re here to help you get where you need to go."
+              description="At MANZILL 77, we make travelling simple, comfortable, and reliable. Whether it’s your daily commute, an airport transfer, or an outstation trip, we’re here to help you get where you need to go."
               align="left"
             />
 

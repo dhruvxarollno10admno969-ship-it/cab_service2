@@ -830,3 +830,234 @@
     max-height: 48px;
   }
 }
+
+/* =====================================================
+   MOBILE LEFT SIDE DRAWER
+===================================================== */
+
+.navbar {
+  --navbar-height: 76px;
+}
+
+/* Dark overlay */
+.mobile-menu-overlay {
+  display: none;
+}
+
+.mobile-drawer-header {
+  display: none;
+}
+
+.mobile-drawer-close {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    --navbar-height: 70px;
+  }
+
+  /* Overlay behind the drawer */
+  .mobile-menu-overlay {
+    position: fixed;
+    display: block;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+
+    width: 100%;
+    height: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: rgba(15, 10, 25, 0.55);
+    cursor: pointer;
+
+    animation: drawerOverlayIn 0.25s ease forwards;
+  }
+
+  /* Sliding left drawer */
+  .mobile-menu {
+    position: fixed;
+    top: var(--navbar-height);
+    bottom: 0;
+    left: 0;
+    right: auto;
+
+    z-index: 1101;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: min(340px, 88vw);
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    border: none;
+    border-right: 1px solid #e8e0f3;
+    border-radius: 0 16px 0 0;
+
+    background: #faf9f6;
+    box-shadow: 12px 0 35px rgba(20, 10, 40, 0.15);
+
+    animation: drawerSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Drawer heading */
+  .mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 42px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #e8e0f3;
+
+    color: #211a2d;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Drawer close button */
+  .mobile-drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #e5ddef;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #30283c;
+    cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-drawer-close:hover {
+    background: #f1ebff;
+    color: #6332c7;
+  }
+
+  /* Drawer navigation */
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .mobile-nav-links a {
+    min-height: 46px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+
+    border-radius: 9px;
+
+    color: #30283c;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .mobile-nav-links a:hover,
+  .mobile-nav-links a:focus-visible {
+    background: #f1ebff;
+    color: #6332c7;
+  }
+
+  /* Drawer actions */
+  .mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid #e8e0f3;
+  }
+
+  .mobile-actions > .navbar-login,
+  .mobile-actions > .navbar-signup,
+  .mobile-actions > .navbar-book {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  /* Account information */
+  .mobile-account-info {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Drawer animations */
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.7;
+    transform: translateX(-100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .navbar {
+    --navbar-height: 64px;
+  }
+
+  .mobile-menu {
+    width: min(320px, 88vw);
+    padding: 16px;
+    gap: 15px;
+  }
+
+  .mobile-drawer-header {
+    font-size: 15px;
+  }
+
+  .mobile-nav-links a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu-overlay {
+    animation: none !important;
+  }
+}
+npm run devzzz

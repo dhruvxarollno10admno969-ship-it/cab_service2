@@ -1,27 +1,25 @@
+
 import { useEffect, useState } from "react";
+
 import {
   collection,
   getDocs,
   orderBy,
   query,
-  updateDoc,
+  deleteDoc,
   doc,
 } from "firebase/firestore";
 
 import { db } from "../../firebase";
 
 import {
-  Check,
-  X,
   MessageSquareQuote,
-  Clock3,
-  CheckCircle2,
-  XCircle,
   RefreshCw,
   Mail,
   Phone,
   CalendarDays,
   UserRound,
+  Trash2,
 } from "lucide-react";
 
 import "./AdminFeedback.css";
@@ -29,10 +27,11 @@ import "./AdminFeedback.css";
 function AdminFeedback() {
   const [feedback, setFeedback] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [updatingId, setUpdatingId] = useState(null);
   const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
 
-  // Read contact form submissions from Firebase
+  // ================= FETCH CONTACT ENQUIRIES =================
+
   const fetchFeedback = async () => {
     try {
       setLoading(true);
@@ -53,7 +52,10 @@ function AdminFeedback() {
       setFeedback(feedbackData);
     } catch (err) {
       console.error("Error loading contact enquiries:", err);
-      setError(err.message || "Unable to load contact enquiries.");
+
+      setError(
+        err.message || "Unable to load contact enquiries."
+      );
     } finally {
       setLoading(false);
     }
@@ -63,8 +65,49 @@ function AdminFeedback() {
     fetchFeedback();
   }, []);
 
+  // ================= DELETE ENQUIRY =================
+
+  const handleDelete = async (enquiryId) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this contact enquiry? This action cannot be undone."
+    );
+
+    if (!confirmed || deletingId) return;
+
+    try {
+      setDeletingId(enquiryId);
+      setError("");
+
+      // Delete selected enquiry from Firestore
+      await deleteDoc(
+        doc(db, "contactEnquiries", enquiryId)
+      );
+
+      // Immediately update the UI
+      setFeedback((previousFeedback) =>
+        previousFeedback.filter(
+          (item) => item.id !== enquiryId
+        )
+      );
+
+      console.log("Contact enquiry deleted successfully.");
+    } catch (err) {
+      console.error("Error deleting contact enquiry:", err);
+
+      setError(
+        err.message || "Unable to delete this enquiry. Please try again."
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  // ================= FORMAT DATE =================
+
   const formatDate = (timestamp) => {
-    if (!timestamp?.toDate) return "Date unavailable";
+    if (!timestamp?.toDate) {
+      return "Date unavailable";
+    }
 
     return timestamp.toDate().toLocaleString("en-IN", {
       day: "2-digit",
@@ -75,9 +118,13 @@ function AdminFeedback() {
     });
   };
 
+  // ================= UI =================
+
   return (
     <div className="admin-feedback-page">
+
       {/* HEADER */}
+
       <div className="admin-feedback-header">
         <div>
           <span className="admin-feedback-eyebrow">
@@ -96,17 +143,19 @@ function AdminFeedback() {
           type="button"
           className="feedback-refresh-btn"
           onClick={fetchFeedback}
-          disabled={loading}
+          disabled={loading || Boolean(deletingId)}
         >
           <RefreshCw
             size={17}
             className={loading ? "feedback-spin" : ""}
           />
+
           Refresh
         </button>
       </div>
 
       {/* ERROR */}
+
       {error && (
         <div className="feedback-error">
           <strong>Something went wrong</strong>
@@ -115,14 +164,17 @@ function AdminFeedback() {
       )}
 
       {/* LOADING */}
+
       {loading && (
         <div className="feedback-loading">
           <div className="feedback-loader" />
+
           <span>Loading contact enquiries...</span>
         </div>
       )}
 
       {/* EMPTY STATE */}
+
       {!loading && !error && feedback.length === 0 && (
         <div className="feedback-empty">
           <div className="feedback-empty-icon">
@@ -139,62 +191,123 @@ function AdminFeedback() {
       )}
 
       {/* ENQUIRY LIST */}
+
       {!loading && feedback.length > 0 && (
         <div className="admin-feedback-list">
-          {feedback.map((item) => {
 
-            return (
-              <article
-                className="admin-feedback-card"
-                key={item.id}
-              >
+          {feedback.map((item) => (
+            <article
+              className="admin-feedback-card"
+              key={item.id}
+            >
 
-                {/* PHONE AND EMAIL */}
-                <div className="feedback-contact">
-                  <div>
-                    <span>
-                      <Phone size={14} /> PHONE
-                    </span>
-                    <strong>{item.phone || "Not provided"}</strong>
-                  </div>
+              {/* CUSTOMER DETAILS */}
 
-                  <div>
-                    <span>
-                      <Mail size={14} /> EMAIL
-                    </span>
-                    <strong>{item.email || "Not provided"}</strong>
-                  </div>
+              <div className="feedback-contact">
 
-                  <div>
-                    <span>
-                      <CalendarDays size={14} /> SUBMITTED
-                    </span>
-                    <strong>{formatDate(item.createdAt)}</strong>
-                  </div>
+                {/* CUSTOMER NAME */}
+
+                <div>
+                  <span>
+                    <UserRound size={14} />
+                    CUSTOMER NAME
+                  </span>
+
+                  <strong>
+                    {item.name || item.fullName || "Not provided"}
+                  </strong>
                 </div>
 
-                {/* CUSTOMER MESSAGE */}
-                <div className="feedback-message">
-                  <MessageSquareQuote
-                    size={20}
-                    strokeWidth={1.5}
-                  />
+                {/* PHONE */}
 
-                  <div>
-                    <span className="feedback-message-label">
-                      CUSTOMER MESSAGE
-                    </span>
+                <div>
+                  <span>
+                    <Phone size={14} />
+                    PHONE
+                  </span>
 
-                    <p>
-                      {item.message || "No message provided."}
-                    </p>
-                  </div>
+                  <strong>
+                    {item.phone || "Not provided"}
+                  </strong>
                 </div>
-              </article>
-            );
-          })}
+
+                {/* EMAIL */}
+
+                <div>
+                  <span>
+                    <Mail size={14} />
+                    EMAIL
+                  </span>
+
+                  <strong>
+                    {item.email || "Not provided"}
+                  </strong>
+                </div>
+
+                {/* SUBMITTED DATE */}
+
+                <div>
+                  <span>
+                    <CalendarDays size={14} />
+                    SUBMITTED
+                  </span>
+
+                  <strong>
+                    {formatDate(item.createdAt)}
+                  </strong>
+                </div>
+
+              </div>
+
+              {/* CUSTOMER MESSAGE */}
+
+              <div className="feedback-message">
+                <MessageSquareQuote
+                  size={20}
+                  strokeWidth={1.5}
+                />
+
+                <div>
+                  <span className="feedback-message-label">
+                    CUSTOMER MESSAGE
+                  </span>
+
+                  <p>
+                    {item.message || "No message provided."}
+                  </p>
+                </div>
+              </div>
+
+              {/* DELETE ACTION */}
+
+              <div className="feedback-actions">
+                <button
+                  type="button"
+                  className="feedback-delete"
+                  onClick={() => handleDelete(item.id)}
+                  disabled={Boolean(deletingId)}
+                  aria-label={`Delete enquiry from ${item.name || "customer"}`}
+                >
+                  {deletingId === item.id ? (
+                    <>
+                      <span className="feedback-delete-spinner" />
+                      Deleting...
+                    </>
+                  ) : (
+                    <>
+                      <Trash2 size={16} />
+                      Delete Enquiry
+                    </>
+                  )}
+                </button>
+              </div>
+
+            </article>
+          ))}
+
         </div>
       )}
+
     </div>
   );
 }
